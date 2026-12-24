@@ -42,30 +42,6 @@ const FEATURED_REPOS = [
 
 const ARCHIVE_REPOS = [
   {
-    name: "RAC",
-    description: "Rust Android Compiler — standalone APK compiler, aligner and signer without JVM or Android SDK.",
-    language: "Rust",
-    category: "Rust",
-    stars: 0,
-    url: "https://github.com/sshremoteh/RAC",
-  },
-  {
-    name: "StickBridge",
-    description: "Serverless Android app converting Telegram sticker packs (WebP, TGS, WebM VP9) to WhatsApp via C++ JNI.",
-    language: "Kotlin",
-    category: "Kotlin",
-    stars: 0,
-    url: "https://github.com/sshremoteh/StickBridge",
-  },
-  {
-    name: "sonopipe",
-    description: "Stream system audio from PC (Linux/Windows) to Android via ADB USB with ultra-low latency.",
-    language: "Python",
-    category: "Python",
-    stars: 0,
-    url: "https://github.com/sshremoteh/sonopipe",
-  },
-  {
     name: "telegram-agent-api",
     description: "Local Telegram Agent API for AI agents with FastAPI, Telethon MTProto and MCP stdio.",
     language: "Python",
@@ -80,14 +56,6 @@ const ARCHIVE_REPOS = [
     category: "Linux",
     stars: 0,
     url: "https://github.com/sshremoteh/omarchy-config",
-  },
-  {
-    name: "dnsset",
-    description: "Interactive TUI & CLI DNS manager for Linux and Termux.",
-    language: "Python",
-    category: "Linux",
-    stars: 0,
-    url: "https://github.com/sshremoteh/dnsset",
   },
   {
     name: "nova-music",
