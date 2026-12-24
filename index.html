@@ -2,140 +2,225 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>NOVA MUSIC</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinorias — sshremoteh</title>
+  <meta name="description" content="Systems, Android, Linux/Omarchy, and web developer building open-source tools in Rust, Kotlin, Python, C++, JS, and QML.">
+  <meta property="og:title" content="Sinorias — sshremoteh">
+  <meta property="og:description" content="Building Rust, Android, Linux/Omarchy, and web tools — from Minecraft launchers to local audio & P2P utilities.">
+  <meta property="og:image" content="https://github.com/sshremoteh.png?size=400">
+  <meta name="theme-color" content="#09090b" id="theme-color-meta">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">
-    <!-- Sidebar Navigation -->
-    <div id="sidebar" data-zone="nav">
-      <div class="brand-header">
-        <div class="brand-logo">&#9658;</div>
-        <div class="brand-title">NOVA<span class="brand-badge">TV</span></div>
-      </div>
-      <ul class="nav-menu">
-        <li>
-          <button class="nav-item focusable active" data-zone="nav" data-target-view="home">
-            <span class="nav-item-icon">&#8962;</span>Home
-          </button>
-        </li>
-        <li>
-          <button class="nav-item focusable" data-zone="nav" data-target-view="search">
-            <span class="nav-item-icon">&#128269;</span>Search
-          </button>
-        </li>
-        <li>
-          <button class="nav-item focusable" data-zone="nav" data-target-view="library">
-            <span class="nav-item-icon">&#128451;</span>Library
-          </button>
-        </li>
-        <li>
-          <button class="nav-item focusable" data-zone="nav" data-target-view="playlists">
-            <span class="nav-item-icon">&#127926;</span>Playlists
-          </button>
-        </li>
-        <li>
-          <button class="nav-item focusable" data-zone="nav" data-target-view="repositories">
-            <span class="nav-item-icon">&#9776;</span>Repositories
-          </button>
-        </li>
-      </ul>
-    </div>
+  <!-- SVG clipPath matching the Expressive Profile cookie-12 avatar shape -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <clipPath id="cookie12" clipPathUnits="objectBoundingBox">
+        <path d="M0.5,0.01 C0.56,0.01 0.59,0.09 0.65,0.11 C0.71,0.12 0.77,0.06 0.82,0.11 C0.87,0.16 0.82,0.23 0.85,0.28 C0.88,0.34 0.96,0.34 0.98,0.40 C1.00,0.46 0.92,0.50 0.92,0.56 C0.92,0.62 0.99,0.67 0.96,0.73 C0.93,0.79 0.85,0.78 0.81,0.82 C0.76,0.87 0.79,0.95 0.73,0.97 C0.67,1.00 0.62,0.93 0.56,0.93 C0.50,0.93 0.46,1.00 0.40,0.98 C0.34,0.96 0.34,0.88 0.28,0.85 C0.23,0.82 0.16,0.87 0.11,0.82 C0.06,0.77 0.12,0.71 0.11,0.65 C0.09,0.59 0.01,0.56 0.01,0.50 C0.01,0.44 0.09,0.41 0.11,0.35 C0.12,0.29 0.06,0.23 0.11,0.18 C0.16,0.13 0.23,0.18 0.28,0.15 C0.34,0.12 0.34,0.04 0.40,0.02 C0.44,0.01 0.47,0.01 0.5,0.01 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
 
-    <!-- Main Content Area -->
-    <div id="content-area" data-zone="content">
-      <!-- Dynamic views rendered by js/ui.js -->
-    </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Sinorias home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>sshremoteh</span>
+      </a>
 
-    <!-- Docked Mini Player -->
-    <div id="mini-player" data-zone="player">
-      <div class="mini-player-track">
-        <div class="mini-player-fill" id="mini-progress-fill"></div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#featured">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#archive">All Repos</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
       </div>
-      <div class="mini-player-body">
-        <div class="mini-col-info">
-          <img class="mini-thumb" id="mini-cover" src="assets/covers/default_cover.svg" alt="" />
-          <div class="mini-meta">
-            <div class="mini-title" id="mini-title">No track playing</div>
-            <div class="mini-artist" id="mini-artist">Select a track</div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>open-source builder</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-greeting">i am</span>
+          <span class="hero-name">Sinorias</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Building Rust, Android, Linux/Omarchy, and web tools — from Minecraft launchers to local audio &amp; P2P utilities.
+        </p>
+
+        <div class="hero-actions" id="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/sshremoteh" target="_blank" rel="noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/>
+            </svg>
+            GitHub
+          </a>
+          <a class="btn btn-secondary" href="#featured">Selected work</a>
+        </div>
+
+        <div class="hero-metrics" aria-label="GitHub summary">
+          <div class="metric">
+            <span class="metric-value" id="stat-repos">—</span>
+            <span class="metric-label">public repos</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value" id="stat-stars">—</span>
+            <span class="metric-label">stars</span>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric">
+            <span class="metric-value" id="stat-followers">—</span>
+            <span class="metric-label">followers</span>
           </div>
         </div>
-        <div class="mini-col-controls">
-          <button class="mini-ctrl-btn focusable" data-zone="player" id="mini-prev-btn" title="Previous">&#9198;</button>
-          <button class="mini-ctrl-btn play-btn focusable" data-zone="player" id="mini-play-btn" title="Play/Pause">&#9658;</button>
-          <button class="mini-ctrl-btn focusable" data-zone="player" id="mini-next-btn" title="Next">&#9197;</button>
-        </div>
-        <div class="mini-col-actions">
-          <button class="btn btn-secondary focusable" data-zone="player" id="mini-expand-btn">Now Playing &#8599;</button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="avatar-frame">
+          <img
+            src="https://github.com/sshremoteh.png?size=360"
+            alt="Sinorias GitHub avatar"
+            width="240"
+            height="240"
+            loading="eager"
+          >
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Fullscreen Now Playing Overlay -->
-    <div id="now-playing-view" data-zone="now-playing">
-      <div class="np-top-bar">
-        <button class="btn btn-secondary focusable" data-zone="now-playing" id="np-back-btn">&larr; Back to Browse</button>
+    <!-- Featured Projects (matches the 4 pinned Expressive Profile cards) -->
+    <section id="featured" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">01 / Selected work</span>
+          <h2 class="section-title">Featured projects</h2>
+        </div>
+        <a class="section-link" href="https://github.com/sshremoteh?tab=repositories" target="_blank" rel="noreferrer">
+          All on GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
       </div>
-      <div class="np-container">
-        <!-- Column 1: Album Cover -->
-        <div class="np-col-cover">
-          <img class="np-cover-img" id="np-cover" src="assets/covers/default_cover.svg" alt="Album Cover" />
+
+      <div class="featured-grid" id="featured-grid"></div>
+    </section>
+
+    <!-- Focus / Stack -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">02 / Focus &amp; stack</span>
+          <h2 class="section-title">What I build with</h2>
+        </div>
+      </div>
+
+      <div class="stack-layout">
+        <div class="about-card">
+          <p class="about-lead">
+            I care about fast, local-first software that runs cleanly without unnecessary bloat, subscriptions, or heavyweight runtimes.
+          </p>
+          <ul class="about-list">
+            <li><span class="mono">01</span> Systems &amp; native tooling in Rust, C++, and Kotlin</li>
+            <li><span class="mono">02</span> Linux / Omarchy / Hyprland desktop apps &amp; configs</li>
+            <li><span class="mono">03</span> P2P networking, audio streaming, and offline-first web UIs</li>
+            <li><span class="mono">04</span> Material 3 Expressive &amp; monochrome interfaces</li>
+          </ul>
         </div>
 
-        <!-- Column 2: Metadata & Controls -->
-        <div class="np-col-controls">
-          <div class="np-meta">
-            <span class="np-repo-badge" id="np-repo-badge">Showcase</span>
-            <div class="np-title" id="np-title">Track Title</div>
-            <div class="np-artist" id="np-artist">Artist Name</div>
-            <div class="np-album" id="np-album">Album Name</div>
-          </div>
-
-          <div class="np-progress-section">
-            <div class="np-progress-track focusable" data-zone="now-playing" id="np-progress-track" tabindex="0">
-              <div class="np-progress-fill" id="np-progress-fill"></div>
+        <div class="stack-groups">
+          <div class="stack-group">
+            <h3 class="stack-label">Languages</h3>
+            <div class="chips">
+              <span class="chip">Rust</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">Python</span>
+              <span class="chip">C / C++</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">QML</span>
             </div>
-            <div class="np-time-display">
-              <span class="np-time-cur" id="np-current-time">0:00</span>
-              <span class="np-time-total" id="np-total-time">0:00</span>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-label">Platforms &amp; Tools</h3>
+            <div class="chips">
+              <span class="chip">Android</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Hyprland / Omarchy</span>
+              <span class="chip">Qt Quick</span>
+              <span class="chip">Git</span>
+              <span class="chip">GitHub Actions</span>
             </div>
           </div>
 
-          <div class="np-buttons-row">
-            <button class="np-ctrl-btn focusable" data-zone="now-playing" id="np-shuffle-btn" title="Shuffle">&#128256;</button>
-            <button class="np-ctrl-btn focusable" data-zone="now-playing" id="np-prev-btn" title="Previous">&#9198;</button>
-            <button class="np-ctrl-btn np-play-btn focusable" data-zone="now-playing" id="np-play-btn" title="Play/Pause">&#9658;</button>
-            <button class="np-ctrl-btn focusable" data-zone="now-playing" id="np-next-btn" title="Next">&#9197;</button>
-            <button class="np-ctrl-btn focusable" data-zone="now-playing" id="np-repeat-btn" title="Repeat">&#8635; Off</button>
-            <button class="np-ctrl-btn focusable" data-zone="now-playing" id="np-fav-btn" title="Favorite">&#9734;</button>
-          </div>
-        </div>
-
-        <!-- Column 3: Up Next / Queue List -->
-        <div class="np-col-queue">
-          <div class="np-queue-title">Up Next</div>
-          <div class="np-queue-list" id="np-queue-list">
-            <!-- Rendered by js/ui.js -->
+          <div class="stack-group">
+            <h3 class="stack-label">Top languages on GitHub</h3>
+            <div class="lang-bar" id="lang-bar" aria-label="Language distribution"></div>
+            <div class="lang-legend" id="lang-legend"></div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- More Repositories (filterable) -->
+    <section id="archive" class="section">
+      <div class="section-head section-head-wrap">
+        <div>
+          <span class="section-kicker">03 / Index</span>
+          <h2 class="section-title">More repositories</h2>
+        </div>
+
+        <div class="filters" id="repo-filters" role="tablist" aria-label="Filter repositories">
+          <button class="filter-btn is-active" data-filter="all" type="button" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn" data-filter="Rust" type="button" role="tab" aria-selected="false">Rust</button>
+          <button class="filter-btn" data-filter="Kotlin" type="button" role="tab" aria-selected="false">Kotlin</button>
+          <button class="filter-btn" data-filter="Python" type="button" role="tab" aria-selected="false">Python</button>
+          <button class="filter-btn" data-filter="Web" type="button" role="tab" aria-selected="false">Web</button>
+          <button class="filter-btn" data-filter="Linux" type="button" role="tab" aria-selected="false">Linux</button>
+        </div>
+      </div>
+
+      <div class="repo-list" id="repo-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-name">Sinorias</span>
+        <span class="footer-sep" aria-hidden="true">/</span>
+        <span class="mono footer-handle">@sshremoteh</span>
+      </div>
+      <div class="footer-links" id="footer-links">
+        <a href="https://github.com/sshremoteh" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://github.com/sshremoteh/sshremoteh" target="_blank" rel="noreferrer">Profile README</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- Modals Container -->
-    <div id="modal-container" class="modal-container" data-zone="modal"></div>
-
-    <!-- Toast Notification -->
-    <div id="toast-notification"></div>
-  </div>
-
-  <!-- ES5 Application Scripts -->
-  <script src="js/storage.js"></script>
-  <script src="js/navigation.js"></script>
-  <script src="js/player.js"></script>
-  <script src="js/repository.js"></script>
-  <script src="js/search.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
